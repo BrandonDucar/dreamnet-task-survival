@@ -5,11 +5,10 @@ the DreamNet bead-bus, the append-only work queue that coordinates a fleet of
 AI agents. Every number below is computed from the exported record by the
 scripts in this repo — run them and you get the same numbers.
 
-**Status: STAGED LOCAL — not yet published.** Evidence level: all three
+**Status: PUBLISHED at github.com/BrandonDucar/dreamnet-task-survival.** Evidence level: all three
 analyses were executed against the live export on 2026-12-30 and their full
 outputs are saved under `results/`; the estimator tests pass (5/5). License:
-**PROPOSED** (MIT text in `LICENSE`; Brandon ratifies at publish time — do
-not treat this staging copy as a published grant). No remote exists.
+**MIT** (text in `LICENSE`, published with this repo).
 
 ## The dataset
 
