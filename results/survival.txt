@@ -1,0 +1,40 @@
+=== Bead-bus survival analysis ===
+Export: 2026-12-30T04:30:42Z  source: GET http://100.99.248.112:8092/beads (brandon-1 bead-bus, via tailnet proxy)
+Beads: 336  expired (events): 287  still live at export (right-censored): 49
+Cleaned CSV written: data/beads.csv
+
+Expired beads by last recorded state:
+  UNDER_AUDIT     205  (71.4% of expiries)
+  OPEN             75  (26.1% of expiries)
+  IN_PROGRESS       7  (2.4% of expiries)
+
+HEADLINE — fraction of expiries that died in the grading queue (UNDER_AUDIT):
+  This export: 205/287 = 71.4%
+  Radar probe (Dec 29 snapshot): 203/285 = 71.2%
+  Verdict: REPRODUCED — the probe's count was an earlier snapshot of the
+  same bus; the export's own number is the one above.
+  Beads that ever reached PASS_CLOSED in this export: 0
+
+Kaplan-Meier (overall):
+  median survival: 24.00 h
+  S(0.08 h) = 0.9970
+  S(1.00 h) = 0.9308
+  S(24.00 h) = 0.0035
+
+Kaplan-Meier by lane (median survival):
+  mesh-hands   n= 14  events=  5  median=24.00 h
+  thread-a     n= 60  events= 56  median=24.00 h
+  thread-b     n= 53  events= 53  median=24.00 h
+  thread-c     n= 63  events= 58  median=24.00 h
+  thread-d     n= 61  events= 61  median=24.00 h
+  verity       n= 85  events= 54  median=24.00 h
+
+Cohorts (created before vs on/after 2026-12-24T00:00Z):
+  pre : n=41  median=24.00 h
+  post: n=295  median=24.00 h
+  log-rank: chi2=0.036  p=0.8503
+
+Note: v1.7.1 expiry is TTL-driven, so event times concentrate at the
+TTL values in use (300 s, 3600 s, 86400 s). The KM curve measures how
+long work is ALLOWED to live, and the state-at-expiry table above
+measures where it was stuck when the clock ran out.

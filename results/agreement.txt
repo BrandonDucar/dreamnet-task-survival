@@ -1,0 +1,31 @@
+=== Inter-rater agreement: Grading Corps ===
+Jobs with >=2 grades: 13   total grades: 26
+UNKNOWN grades (timeout / unparseable — counted, not dropped): 10 (38.5% of all grades)
+Fleiss' kappa (all categories incl. UNKNOWN): 0.050 (Pbar=0.385, Pe=0.352)
+Fleiss' kappa (substantive verdicts only, sensitivity): 0.259 (Pbar=0.600, Pe=0.460)
+Cohen's kappa (two-grader jobs, slot order as recorded, n=13): 0.133  raw agreement 38.5%
+Disagreement rate (jobs not unanimous, all grades): 8/13 = 61.5%
+Disagreement rate (jobs with >=2 substantive verdicts): 2/5 = 40.0%
+Per-family verdict distribution (Corps):
+  anthropic    n= 7  PASS=3  PARTIAL=1  FAIL=1  UNKNOWN=2
+  deepseek     n=13  PASS=8  PARTIAL=2  FAIL=0  UNKNOWN=3
+  local-qwen   n= 5  PASS=0  PARTIAL=0  FAIL=0  UNKNOWN=5
+  z-ai         n= 1  PASS=0  PARTIAL=1  FAIL=0  UNKNOWN=0
+
+=== Inter-rater agreement: Fish Jury ===
+Jury receipts parsed: 7   unparseable files (counted, named): 1 ['jury-receipt-run4.json']
+Receipt outcomes: {'NO_ESCALATION': 6, 'ESCALATE': 1}
+Fleiss' kappa (VOTED votes only, FLAG vs NO_FLAG): 0.351 (Pbar=0.686, Pe=0.516)
+Fleiss' kappa (ABSTAIN as third category, sensitivity): 0.149 (Pbar=0.463, Pe=0.369)
+Disagreement rate (receipts with a split VOTED vote): 4/7 = 57.1%
+Per-family vote distribution (Jury):
+  deepseek     n= 7  FLAG=4  NO_FLAG=3  ABSTAIN=0
+  gemini       n=14  FLAG=3  NO_FLAG=11  ABSTAIN=0
+  nemotron     n=14  FLAG=2  NO_FLAG=5  ABSTAIN=7
+  qwen         n=13  FLAG=7  NO_FLAG=4  ABSTAIN=2
+  unknown      n= 1  FLAG=0  NO_FLAG=0  ABSTAIN=1
+
+Reading the numbers: kappa near 0 = agreement no better than the
+base rates predict; negative = systematic disagreement. On the Corps,
+the UNKNOWN share is itself a finding — a large slice of 'grading'
+capacity' is timeouts, concentrated in the local-qwen (Loyal) family.

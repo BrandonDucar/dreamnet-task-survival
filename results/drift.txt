@@ -1,0 +1,21 @@
+=== Cohort drift: first half vs second half of the bead record ===
+Cohort A (earlier): n=168   Cohort B (later): n=168
+Split at creation time 2026-12-26T20:50:41Z (median of the record)
+
+observed lifetime (hours):
+  PSI = 0.2372  -> moderate shift
+  KS  D = 0.1488  p = 0.04833  (scipy)
+  mean A = 21.48   mean B = 21.18
+record length (chars, size proxy):
+  PSI = 0.6812  -> SIGNIFICANT shift
+  KS  D = 0.2857  p = 1.904e-06  (scipy)
+  mean A = 1454.07   mean B = 1343.94
+
+Cohort A: expiries=167  died in UNDER_AUDIT: 109 (65.3%)  state mix at expiry: {'OPEN': 53, 'UNDER_AUDIT': 109, 'IN_PROGRESS': 5}
+Cohort B: expiries=120  died in UNDER_AUDIT: 96 (80.0%)  state mix at expiry: {'UNDER_AUDIT': 96, 'IN_PROGRESS': 2, 'OPEN': 22}
+
+Note: lifetime is TTL-censored by design (see survival.py); drift in
+lifetime mostly tracks the TTL mix (300 s / 3600 s / 86400 s) the
+lanes chose, while drift in record length tracks how much evidence
+beads carried. The state-mix line is the operational drift: whether
+the grading-queue share of deaths is growing or shrinking.

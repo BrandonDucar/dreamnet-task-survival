@@ -1,0 +1,7 @@
+{
+  "fetched_at_utc": "2026-12-30T04:30:42Z",
+  "source": "GET http://100.99.248.112:8092/beads (brandon-1 bead-bus, via tailnet proxy)",
+  "bus_version": "1.7.1-bead-master-wired",
+  "bead_count": 336,
+  "raw_file": "beads_raw.json"
+}
